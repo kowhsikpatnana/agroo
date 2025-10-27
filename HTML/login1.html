@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agroo Login</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background: linear-gradient(120deg, #FFFDD0, #eaf8e6, #98FB98);
+            background-size: 300% 300%;
+            animation: gradientShift 2s linear infinite; 
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            width: 90vw;
+            margin: 0 auto;
+            gap: 35px;
+        }
+
+        .images {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: nowrap;
+        }
+
+        .images img {
+            width: 400px;
+            height: 260px;
+            border-radius: 12px;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.1);
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .images img:hover {
+            transform: scale(1.05);
+        }
+
+        .title {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Poppins', sans-serif;
+            font-size: 3em;
+            font-weight: 600;
+            color: #146c43;
+            user-select: none;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+        }
+
+        .bottom-msg {
+            position: fixed;
+            bottom: 32px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 1.25em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #146c43;
+        }
+
+        .helpline {
+            position: fixed;
+            bottom: 0;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 1em;
+            color: #444;
+            padding-bottom: 6px;
+        }
+
+        @media (max-width: 900px) {
+            body { overflow: auto; }
+            .main-content { flex-direction: column; gap: 15px; height: auto; padding-top: 60px; }
+            .images { flex-wrap: wrap; gap: 15px; }
+            .images img { width: 80vw; max-width: 400px; height: auto; }
+            .title { font-size: 2em; top: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="title">agroo...</div>
+
+    <div class="main-content">
+        <div class="images">
+            <img src="agroocropimg.jpg" alt="Left side image">
+
+            <img src="agroofarmer.jpg" alt="Farmer">
+            <img src="agroomarket.png" alt="Marketer">
+        </div>
+    </div>
+
+    <div class="bottom-msg">PRESS ENTER</div>
+    <div class="helpline">Helpline: 1800-123-4567</div>
+
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Enter") {
+                window.location.href = 'agroouisample.html';
+            }
+        });
+    </script>
+</body>
+</html>

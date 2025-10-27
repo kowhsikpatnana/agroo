@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agroo - Crop Prediction</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url("agrooimg3.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Container with pop-out + 3D shadow effect */
+        .container {
+            text-align: center;
+            background-color: rgba(255, 248, 229, 0.85); /* Pale Beige with transparency */
+            padding: 30px;
+            border-radius: 15px;
+
+            /* 3D shadow */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3), 
+                        0 10px 20px rgba(0,0,0,0.2);
+
+            transform: scale(0); /* start small */
+            animation: popOut 0.8s ease-out forwards;
+        }
+
+        @keyframes popOut {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        select, input, button {
+            padding: 10px 15px;
+            margin: 8px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        p {
+            font-style: italic;
+        }
+
+        h2 {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <p>"A fair price for farmers, a fair deal for buyers — that's how we grow together."</p>
+        <h2>agroo</h2>
+
+        <!-- Date Picker -->
+        <input type="date" id="date">
+
+        <!-- Crop Dropdown -->
+        <select id="crop">
+            <option selected disabled>crop name</option>
+            <option>Wheat</option>
+            <option>Rice</option>
+            <option>Maize</option>
+        </select>
+
+        <!-- State Dropdown -->
+        <select id="state">
+            <option selected disabled>state</option>
+            <option>Andhra Pradesh</option>
+            <option>Tamil Nadu</option>
+            <option>Maharashtra</option>
+        </select>
+
+        <br><br>
+
+        <!-- Predict Button -->
+        <button onclick="predict()">predict</button>
+
+        <!-- Output Message -->
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function predict() {
+            let date = document.getElementById("date").value;
+            let crop = document.getElementById("crop").value;
+            let state = document.getElementById("state").value;
+
+            if(date === "" || crop === "crop name" || state === "state"){
+                document.getElementById("result").innerText = "⚠️ Please select all fields!";
+            } else {
+                document.getElementById("result").innerText =
+                    "Prediction requested for " + crop + " in " + state + " on " + date;
+            }
+        }
+    </script>
+
+</body>
+</html>
